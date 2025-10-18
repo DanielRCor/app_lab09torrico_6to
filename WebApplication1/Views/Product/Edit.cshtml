@@ -1,0 +1,25 @@
+﻿@model WebApplication1.Models.ProductModel
+
+<h2>Editar Producto</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(m => m.Id)
+
+    <div>
+        @Html.LabelFor(m => m.Name)
+        @Html.TextBoxFor(m => m.Name)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Price)
+        @Html.TextBoxFor(m => m.Price)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.ExpirationDate)
+        @Html.TextBoxFor(m => m.ExpirationDate, "{0:yyyy-MM-dd}", new { type = "date" })
+    </div>
+
+    <button type="submit">Guardar</button>
+}
